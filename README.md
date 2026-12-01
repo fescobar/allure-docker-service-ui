@@ -47,6 +47,7 @@ Allure Docker Service supports architectures amd64 and arm64.
 ### Docker on Unix/Mac
 ```sh
 docker run -p 5050:5050 -e CHECK_RESULTS_EVERY_SECONDS=NONE -e KEEP_HISTORY=1 \
+           -e CORS_ALLOWED_ORIGINS=http://localhost:5252 \
            -v ${PWD}/projects:/app/projects \
            frankescobar/allure-docker-service
 
@@ -57,6 +58,7 @@ docker run -p 5252:5252 -e ALLURE_DOCKER_PUBLIC_API_URL=http://localhost:5050 \
 ### Docker on Windows (Git Bash)
 ```sh
 docker run -p 5050:5050 -e CHECK_RESULTS_EVERY_SECONDS=NONE -e KEEP_HISTORY=1 \
+           -e CORS_ALLOWED_ORIGINS=http://localhost:5252 \
            -v "/$(pwd)/projects:/app/projects" \
            frankescobar/allure-docker-service
 
@@ -76,6 +78,7 @@ services:
       CHECK_RESULTS_EVERY_SECONDS: NONE
       KEEP_HISTORY: 1
       KEEP_HISTORY_LATEST: 25
+      CORS_ALLOWED_ORIGINS: "http://localhost:5252"
     ports:
       - "5050:5050"
     volumes:
